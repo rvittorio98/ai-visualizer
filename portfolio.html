@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motion Design Portfolio - Video Scanner</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Contenitore carosello orizzontale -->
+    <div class="carousel-container" id="carouselContainer">
+        <div class="carousel-track" id="carouselTrack">
+            <!-- I video verranno generati dinamicamente da JavaScript -->
+        </div>
+    </div>
+    
+    <!-- Cursore globale -->
+    <div id="customCursor" class="cursor-inactive">
+        <svg id="cursorSvg" width="150" height="150" viewBox="0 0 150 150">
+            <!-- Rettangolo interno (animato) -->
+            <rect id="cursorMainRect" x="62.5" y="62.5" width="25" height="25" fill="none" stroke="white" stroke-width="1"/>
+            
+            <!-- Croce al centro (animata) -->
+            <line id="cursorLineH" x1="55" y1="75" x2="95" y2="75" stroke="white" stroke-width="1"/>
+            <line id="cursorLineV" x1="75" y1="55" x2="75" y2="95" stroke="white" stroke-width="1"/>
+            
+            <!-- Rettangolo centrale (animato) -->
+            <rect id="cursorCenterRect" x="72" y="72" width="6" height="6" fill="white"/>
+            
+            <!-- Quadrati agli spigoli (animati) -->
+            <rect class="corner-square" id="cornerTL" x="-2.5" y="-2.5" width="8" height="8" fill="white"/>
+            <rect class="corner-square" id="cornerTR" x="144.5" y="-2.5" width="8" height="8" fill="white"/>
+            <rect class="corner-square" id="cornerBL" x="-2.5" y="144.5" width="8" height="8" fill="white"/>
+            <rect class="corner-square" id="cornerBR" x="144.5" y="144.5" width="8" height="8" fill="white"/>
+        </svg>
+    </div>
+
+    <div class="controls">
+        <div class="control-group">
+            <input type="range" id="blurSlider" min="0" max="30" value="8" step="1" style="display:none;">
+            <span class="value-display" id="blurValue" style="display:none;">8px</span>
+        </div>
+    </div>
+    
+    <!-- Popup colori esterno -->
+    <div class="color-popup" style="display: none;">
+        <input type="color" id="colorHighlights" value="#d3d3d3" title="Highlights">
+        <input type="color" id="colorBrights" value="#a8d5e2" title="Brights">
+        <input type="color" id="colorMidtones" value="#6bda9b" title="Midtones">
+        <input type="color" id="colorDarktones" value="#8fa3c7" title="Darktones">
+        <input type="color" id="colorShadows" value="#f5f5f0" title="Shadows">
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

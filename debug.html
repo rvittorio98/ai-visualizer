@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Debug</title>
+    <style>
+        body { font-family: monospace; padding: 20px; }
+        .log { margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h2>Debug Info</h2>
+    <div id="log"></div>
+    
+    <script type="module">
+        import { VideoScanner } from './js/VideoScanner.js';
+        import { UIController } from './js/UIController.js';
+        import { DEFAULT_CONFIG } from './config/presets.js';
+        
+        const log = (msg) => {
+            document.getElementById('log').innerHTML += `<div class="log">${msg}</div>`;
+            console.log(msg);
+        };
+        
+        // Verifica elementi
+        const video = document.createElement('video');
+        video.src = 'assets/rana.mp4';
+        video.autoplay = true;
+        video.loop = true;
+        video.muted = true;
+        
+        const canvas = document.createElement('canvas');
+        canvas.width = 432;
+        canvas.height = 540;
+        
+        log('✓ Video e canvas creati');
+        
+        // Crea scanner
+        const scanner = new VideoScanner(video, canvas);
+        log('✓ Scanner creato');
+        
+        scanner.setCanvasSize(432, 540);
+        scanner.setScannerSize(150);
+        scanner.setBlurAmount(8);
+        log('✓ Scanner configurato');
+        
+        // Test colori
+        const testColors = {
+            highlights: '#e8e5dc',
+            brights: '#c9b79c',
+            midtones: '#ff4500',
+            darktones: '#d4a574',
+            shadows: '#f5f5f0'
+        };
+        
+        scanner.setColors(testColors);
+        log('✓ Colori impostati: ' + JSON.stringify(testColors));
+        
+        // Verifica this.colors
+        log('Scanner.colors = ' + (scanner.colors ? 'SET' : 'NULL'));
+        log('ColorProcessor esistente = ' + (scanner.colorProcessor ? 'YES' : 'NO'));
+        
+        // Test rendering
+        video.addEventListener('loadedmetadata', () => {
+            log('✓ Video loaded');
+            scanner.updateMousePosition(216, 270); // Centro
+            scanner.startRendering();
+            log('✓ Rendering started');
+            
+            setTimeout(() => {
+                log('Tentativo di render dopo 1 secondo...');
+                log('MouseX: ' + scanner.mouseX + ', MouseY: ' + scanner.mouseY);
+                log('isRendering: ' + scanner.isRendering);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
